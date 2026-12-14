@@ -1,0 +1,2311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How We Know Love</title>
+  <style>
+    /* ==========================================================================
+       WARM NEUTRAL PARCHMENT DESIGN TOKENS (STRICTLY NO PURPLE OR PLUM)
+    ========================================================================== */
+    :root {
+      --bg-parchment: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1ECE3;
+      --bg-warm-sand: #F7F1E6;
+      --bg-terracotta-soft: #FDF2ED;
+      --bg-sage-soft: #EEF4EE;
+
+      --ink-primary: #221E1A;
+      --ink-secondary: #4B433B;
+      --ink-muted: #6F6459;
+
+      --accent-terracotta: #B55436;
+      --accent-terracotta-dark: #8E3E26;
+      --accent-sage: #4B6B53;
+      --accent-sage-dark: #36503C;
+      --accent-amber: #B87D22;
+      --accent-amber-dark: #865710;
+      --accent-espresso: #3A3129;
+
+      --border-soft: #E2D9CA;
+      --border-strong: #C8BBA6;
+
+      --shadow-card: 0 8px 24px rgba(34, 30, 26, 0.055);
+      --shadow-btn: 0 4px 12px rgba(181, 84, 54, 0.2);
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-parchment);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0 0 12px 0;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-primary);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3.2vw, 2rem);
+    }
+
+    h3 {
+      font-size: clamp(1.15rem, 2.2vw, 1.38rem);
+    }
+
+    p {
+      margin: 0 0 14px 0;
+      color: var(--ink-secondary);
+    }
+
+    a {
+      color: var(--accent-terracotta-dark);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       HEADER & PROGRESS BAR
+    ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(250, 247, 242, 0.96);
+      border-bottom: 1px solid var(--border-soft);
+      backdrop-filter: blur(6px);
+    }
+
+    .header-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 2px;
+      min-height: 40px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      text-align: left;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-amber));
+      flex-shrink: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-espresso);
+      background-color: var(--bg-warm-sand);
+      border: 1px solid var(--border-strong);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: var(--bg-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 15%;
+      background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-amber), var(--accent-sage));
+      transition: width 0.3s ease;
+    }
+
+    .main-container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 28px 20px 80px 20px;
+    }
+
+    .step-section {
+      display: none;
+    }
+
+    .step-section.active {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       CARDS, EYEBROWS & BUTTONS
+    ========================================================================== */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .card-hero {
+      padding: 34px 28px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCF8F1 100%);
+      border-top: 4px solid var(--accent-terracotta);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-terracotta-dark);
+      background-color: var(--bg-terracotta-soft);
+      border: 1px solid #EEC7B8;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-sage {
+      color: var(--accent-sage-dark);
+      background-color: var(--bg-sage-soft);
+      border-color: #C5D8C9;
+    }
+
+    .intro-concepts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 18px 0 6px 0;
+    }
+
+    @media (max-width: 680px) {
+      .intro-concepts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .concept-box {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1px solid var(--border-soft);
+      background-color: #FFFFFF;
+    }
+
+    .concept-box.familiar-concept {
+      border-left: 4px solid var(--accent-sage);
+      background-color: #F9FCF9;
+    }
+
+    .concept-box.blind-concept {
+      border-left: 4px solid var(--accent-terracotta);
+      background-color: #FFF9F7;
+    }
+
+    .concept-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .concept-box.familiar-concept .concept-title {
+      color: var(--accent-sage-dark);
+    }
+
+    .concept-box.blind-concept .concept-title {
+      color: var(--accent-terracotta-dark);
+    }
+
+    .concept-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      min-height: 44px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background-color 0.16s ease, border-color 0.16s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-terracotta-dark);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    .btn-sage {
+      background-color: var(--accent-sage);
+      color: #FFFFFF;
+    }
+
+    .btn-sage:hover {
+      background-color: var(--accent-sage-dark);
+      color: #FFFFFF;
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      min-height: 38px;
+      font-size: 0.85rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       LENS CHECK & JOURNAL INPUTS
+    ========================================================================== */
+    .lens-callout {
+      background-color: var(--bg-warm-sand);
+      border-left: 4px solid var(--accent-amber);
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+      margin: 18px 0 22px 0;
+    }
+
+    .lens-callout p {
+      margin: 0;
+      color: var(--ink-primary);
+      font-size: 0.96rem;
+    }
+
+    .prompt-block {
+      margin-bottom: 20px;
+    }
+
+    .prompt-label {
+      display: block;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    textarea.journal-input {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: #FFFDF9;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+
+    textarea.journal-input:focus {
+      outline: none;
+      border-color: var(--accent-terracotta);
+      box-shadow: 0 0 0 3px rgba(181, 84, 54, 0.14);
+    }
+
+    /* ==========================================================================
+       BLINDED 8-QUESTION QUIZ WITH VERTICAL 1-5 CHOICES
+    ========================================================================== */
+    .quiz-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-counter {
+      font-weight: 700;
+      color: var(--accent-terracotta-dark);
+      font-size: 0.95rem;
+    }
+
+    .question-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(34, 30, 26, 0.04);
+    }
+
+    .question-card.answered {
+      border-color: #C8B59B;
+      background-color: #FFFDFB;
+    }
+
+    .question-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-terracotta-dark);
+      margin-bottom: 6px;
+    }
+
+    .question-voice {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 16px;
+      line-height: 1.48;
+    }
+
+    .vertical-choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .vertical-choice-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background-color: #FAF7F2;
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 12px;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .vertical-choice-btn:hover {
+      border-color: var(--accent-terracotta);
+      background-color: var(--bg-terracotta-soft);
+    }
+
+    .vertical-choice-btn.selected {
+      background-color: var(--accent-terracotta);
+      border-color: var(--accent-terracotta);
+      color: #FFFFFF;
+      box-shadow: 0 3px 9px rgba(181, 84, 54, 0.22);
+    }
+
+    .choice-num-chip {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      color: var(--ink-primary);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .vertical-choice-btn.selected .choice-num-chip {
+      background-color: #FFFFFF;
+      color: var(--accent-terracotta-dark);
+      border-color: #FFFFFF;
+    }
+
+    /* ==========================================================================
+       REVEAL SCREEN: STUDY FOCUS, PERSONAL LETTER, SPECTRUM & CARDS
+    ========================================================================== */
+    .focus-banner-card {
+      background-color: var(--bg-warm-sand);
+      border: 1px solid #DFCCA8;
+      border-left: 5px solid var(--accent-amber);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+    }
+
+    .focus-banner-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .letter-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FBF4E8 100%);
+      border: 1px solid #DFCCA8;
+      border-left: 5px solid var(--accent-terracotta);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+
+    .letter-greeting {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-terracotta-dark);
+      margin-bottom: 12px;
+    }
+
+    .letter-body p {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      line-height: 1.75;
+      color: var(--ink-primary);
+      margin-bottom: 14px;
+    }
+
+    .god-love-statements {
+      margin: 20px 0 18px 0;
+      padding: 18px 20px;
+      background-color: #FFFFFF;
+      border: 1px solid #E2D5BE;
+      border-radius: var(--radius-md);
+    }
+
+    .god-love-statements-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-sage-dark);
+      margin-bottom: 12px;
+    }
+
+    .god-love-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .god-love-list li {
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      padding-left: 16px;
+      border-left: 3px solid var(--accent-amber);
+    }
+
+    .letter-signoff {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--accent-sage-dark);
+      margin-top: 14px;
+      margin-bottom: 0;
+      font-weight: 600;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .summary-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .summary-box.blind-box {
+      border-top: 4px solid var(--accent-terracotta);
+    }
+
+    .summary-box.familiar-box {
+      border-top: 4px solid var(--accent-sage);
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .pill-blind {
+      background-color: var(--bg-terracotta-soft);
+      color: var(--accent-terracotta-dark);
+      border: 1px solid #EEC5B7;
+    }
+
+    .pill-familiar {
+      background-color: var(--bg-sage-soft);
+      color: var(--accent-sage-dark);
+      border: 1px solid #C2D7C7;
+    }
+
+    /* Spectrum Bars (shows Guardedness / Blind Spot Pull on 1-5 scale) */
+    .spectrum-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-top: 12px;
+    }
+
+    .spectrum-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .spectrum-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .spectrum-track {
+      width: 100%;
+      height: 11px;
+      background-color: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .spectrum-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      transition: width 0.35s ease;
+    }
+
+    .fill-blind {
+      background: linear-gradient(90deg, var(--accent-terracotta), #D27658);
+    }
+
+    .fill-familiar {
+      background: linear-gradient(90deg, var(--accent-sage), #6D9176);
+    }
+
+    /* Filter Tabs */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 9px 16px;
+      min-height: 40px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-espresso);
+      border-color: var(--accent-espresso);
+      color: #FFFFFF;
+    }
+
+    /* Deep Dive Love Cards */
+    .love-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 16px rgba(34, 30, 26, 0.045);
+    }
+
+    .love-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+    }
+
+    .love-word-line {
+      font-size: 0.95rem;
+      color: var(--accent-terracotta-dark);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .score-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .score-tag.blind {
+      background-color: var(--bg-terracotta-soft);
+      color: var(--accent-terracotta-dark);
+      border: 1px solid #EEC5B7;
+    }
+
+    .score-tag.familiar {
+      background-color: var(--bg-sage-soft);
+      color: var(--accent-sage-dark);
+      border: 1px solid #C2D7C7;
+    }
+
+    .web-verse-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .web-verse-item {
+      background-color: #FAF7F2;
+      border: 1px solid var(--border-soft);
+      border-left: 3.5px solid var(--accent-sage);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .web-verse-ref {
+      font-weight: 700;
+      color: var(--ink-primary);
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .web-verse-quote {
+      font-family: var(--font-serif);
+      font-size: 0.96rem;
+      line-height: 1.58;
+      color: var(--ink-primary);
+      margin: 0;
+    }
+
+    .ext-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .ext-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-warm-sand);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    .ext-link-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: var(--accent-terracotta);
+      text-decoration: none;
+    }
+
+    .shift-prompt {
+      background-color: var(--bg-warm-sand);
+      border-left: 3.5px solid var(--accent-amber);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin: 14px 0 12px 0;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-size: 0.95rem;
+    }
+
+    .rel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .rel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       LOVE LENSES DEEP DIVE LEXICON SECTION
+    ========================================================================== */
+    .lexicon-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 5px 16px rgba(34, 30, 26, 0.045);
+    }
+
+    .lexicon-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    @media (max-width: 680px) {
+      .lexicon-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lexicon-box {
+      background-color: #FAF7F2;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .lexicon-box-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-terracotta-dark);
+      margin-bottom: 6px;
+    }
+
+    .lexicon-box p {
+      margin: 0;
+      font-size: 0.93rem;
+      line-height: 1.58;
+      color: var(--ink-primary);
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--accent-espresso);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 99;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Print Styles */
+    @media print {
+      .site-header,
+      .progress-track,
+      .filter-bar,
+      .no-print,
+      .toast-banner {
+        display: none !important;
+      }
+
+      body {
+        background-color: #FFFFFF;
+        color: #000000;
+      }
+
+      .step-section {
+        display: block !important;
+      }
+
+      .card, .love-card, .letter-card, .lexicon-card, .focus-banner-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Header & Progress Bar -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button type="button" id="brand-home-btn" class="brand-btn" aria-label="Return to How We Know Love introduction">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>How We Know Love</span>
+      </button>
+      <div class="header-right">
+        <button type="button" id="btn-nav-deeper-dive" class="btn btn-secondary btn-sm no-print">
+          Love Lenses Deep Dive
+        </button>
+        <span id="step-indicator" class="step-badge">Overview</span>
+      </div>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ======================================================================
+         SCREEN 1: INTRO (BALANCED FAMILIAR GROUND + BLIND SPOTS)
+    ====================================================================== -->
+    <section id="section-intro" class="step-section active" aria-labelledby="intro-heading">
+      <div class="card card-hero">
+        <span class="eyebrow">Interactive Study • World English Bible &amp; Blue Letter Bible</span>
+        <h1 id="intro-heading">How We Know Love</h1>
+        <p style="font-size: 1.06rem; color: var(--ink-primary);">
+          Before we talk about theology or open a concordance, our everyday relationships teach us what love feels like—what stays steady, what feels fragile, what has to be earned, and what we stop expecting.
+        </p>
+        <p>
+          Those experiences shape our default picture of love. Yet Scripture reveals a God whose love is wider, deeper, and more complete than any single human lens can capture on its own.
+        </p>
+
+        <div class="intro-concepts-grid">
+          <div class="concept-box familiar-concept">
+            <div class="concept-title">Familiar Ground</div>
+            <p>
+              The ways of loving you already recognize and feel more at ease with because your life experiences gave you a clearer picture of them.
+            </p>
+          </div>
+          <div class="concept-box blind-concept">
+            <div class="concept-title">Blind Spots</div>
+            <p>
+              The places where guardedness, caution, or past relational gaps can narrow what you expect—making parts of love harder to trust or receive.
+            </p>
+          </div>
+        </div>
+
+        <p style="margin-top: 14px; margin-bottom: 0;">
+          We’ll start completely blind to any religious framing—looking first at how love works in your real relationships—before revealing how God’s love meets and expands beyond what you already know.
+        </p>
+
+        <div class="action-row">
+          <span style="font-size: 0.88rem; color: var(--ink-muted);">
+            3 steps + Love Lenses Deep Dive • Private &amp; self-paced
+          </span>
+          <button type="button" id="btn-begin-lens" class="btn btn-primary">
+            Begin The Lens Check &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 2: EXPANDED LENS CHECK
+    ====================================================================== -->
+    <section id="section-lens" class="step-section" aria-labelledby="lens-heading">
+      <div class="card">
+        <span class="eyebrow">Step 1 of 3 • The Lens Check</span>
+        <h2 id="lens-heading">How Tinted Lenses Shape What We Expect</h2>
+        <p>
+          Think of the relationships that shaped you—parents, caregivers, siblings, close friends, partners, or mentors—like wearing tinted glasses. Over time, those lenses filter what feels safe, normal, believable, or risky when someone loves you.
+        </p>
+        <p>
+          If you grew up around fierce loyalty with little verbal warmth, loyalty might feel natural while tender affection feels unfamiliar. If warmth was tied to good behavior or keeping peace, unconditioned kindness might feel uneasy or hard to trust. Noticing your lens isn’t about blaming anyone; it’s simply seeing the glasses you’ve been looking through.
+        </p>
+
+        <div class="lens-callout">
+          <p>
+            <strong>Warm-up before the quiz:</strong> Take a minute with these questions below. Whatever you write stays right here and can be copied or printed with your final notes.
+          </p>
+        </div>
+
+        <div class="prompt-block">
+          <label for="lens-steady-input" class="prompt-label">
+            1. In the relationships that shaped you most, what kind of love felt natural and steady?
+          </label>
+          <textarea
+            id="lens-steady-input"
+            class="journal-input"
+            placeholder="For example: sticking together through hard seasons, practical help, shared laughter, loyalty, or showing up in a crisis..."
+          ></textarea>
+        </div>
+
+        <div class="prompt-block">
+          <label for="lens-conditional-input" class="prompt-label">
+            2. What kind of love felt conditional, guarded, or hard to receive?
+          </label>
+          <textarea
+            id="lens-conditional-input"
+            class="journal-input"
+            placeholder="For example: gentle care with no strings attached, being pursued when I pull away, full grace after a mistake, or feeling genuinely liked..."
+          ></textarea>
+        </div>
+
+        <div class="prompt-block" style="margin-bottom: 8px;">
+          <label for="lens-default-input" class="prompt-label">
+            3. When you picture love in close relationships today, what do you most often brace for or expect?
+          </label>
+          <textarea
+            id="lens-default-input"
+            class="journal-input"
+            placeholder="For example: having to hold it together on my own, waiting for the catch, or feeling like I have to earn closeness..."
+          ></textarea>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="btn-back-to-intro" class="btn btn-secondary">
+            &larr; Back
+          </button>
+          <button type="button" id="btn-to-quiz" class="btn btn-primary">
+            Continue to the 8-Statement Check &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 3: BLINDED 8-STATEMENT QUIZ (VERTICAL 1-5 CHOICES)
+    ====================================================================== -->
+    <section id="section-quiz" class="step-section" aria-labelledby="quiz-heading">
+      <div class="card" style="padding-bottom: 18px;">
+        <span class="eyebrow">Step 2 of 3 • Relational Wiring Check</span>
+        <h2 id="quiz-heading">Eight Everyday Moments in Love</h2>
+        <p style="margin-bottom: 0;">
+          Choose the option from <strong>1</strong> to <strong>5</strong> that best fits how each statement feels in your real-life relationships. Answer honestly from your human experience right now.
+        </p>
+      </div>
+
+      <div class="quiz-meta-bar">
+        <span id="quiz-progress-text" class="quiz-counter">0 of 8 answered</span>
+        <div class="action-group">
+          <button type="button" id="btn-fill-sample" class="btn btn-secondary btn-sm">
+            Fill Sample Answers
+          </button>
+          <button type="button" id="btn-clear-quiz" class="btn btn-secondary btn-sm">
+            Clear Ratings
+          </button>
+        </div>
+      </div>
+
+      <div id="quiz-questions-container"></div>
+
+      <div class="action-row" style="margin-top: 24px;">
+        <button type="button" id="btn-back-to-lens" class="btn btn-secondary">
+          &larr; Back
+        </button>
+        <button type="button" id="btn-see-reveal" class="btn btn-primary">
+          See My Reveal &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 4: THE REVEAL
+    ====================================================================== -->
+    <section id="section-results" class="step-section" aria-labelledby="results-heading">
+      <div class="card card-hero" style="margin-bottom: 22px;">
+        <span class="eyebrow">Step 3 of 3 • The Reveal</span>
+        <h2 id="results-heading">Taking Off the Lenses: The Fullness of God’s Love</h2>
+        <p style="margin-bottom: 0;">
+          Each statement reflects a guarded reflex around one of eight dimensions of love in Scripture. Higher agreement (<strong>4–5</strong>) highlights a <strong>Blind Spot</strong> where that guarded reflex is active; lower agreement (<strong>1–2</strong>) points to <strong>Familiar Ground</strong> where that reflex feels less like you.
+        </p>
+      </div>
+
+      <!-- Focus of This Study (Placed Before the Personal Letter) -->
+      <section class="focus-banner-card" aria-labelledby="focus-heading">
+        <span class="eyebrow eyebrow-sage">Focus of This Study</span>
+        <h3 id="focus-heading" style="font-size: 1.35rem; margin-bottom: 10px;">One English Word, Eight Richer Biblical Words</h3>
+        <p>
+          In English Bibles, eight distinct Hebrew and Greek words are often translated into the single word <strong>“love.”</strong> When we read that one word on the page, our personal history of how love has worked—or fallen short—in our own lives quietly shapes what we picture.
+        </p>
+        <p>
+          Looking at the actual Hebrew and Greek words behind those passages helps clear away narrowed expectations so we can see a fuller, steadier, and more complete picture of God’s love.
+        </p>
+      </section>
+
+      <!-- Personal "Lenses Off" Love Letter -->
+      <article class="letter-card" aria-labelledby="letter-heading">
+        <span class="eyebrow">Personal Letter • Lenses Off</span>
+        <h3 id="letter-heading" style="font-size: 1.52rem; margin-bottom: 14px;">A Wider Picture of Love</h3>
+        <div id="personal-letter-content" class="letter-body"></div>
+      </article>
+
+      <!-- Familiar Ground vs. Blind Spots Summary Cards -->
+      <div class="summary-grid">
+        <div class="summary-box familiar-box">
+          <h3 style="color: var(--accent-sage-dark); margin-bottom: 6px;">Familiar Ground</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 8px;">
+            Areas where the guarded statement felt less true for you (<strong>1–2</strong>)—more open or familiar ground.
+          </p>
+          <div id="familiar-pills" class="pill-list"></div>
+        </div>
+
+        <div class="summary-box blind-box">
+          <h3 style="color: var(--accent-terracotta-dark); margin-bottom: 6px;">Blind Spots</h3>
+          <p style="font-size: 0.9rem; margin-bottom: 8px;">
+            Areas where the guarded statement felt more true for you (<strong>4–5</strong>)—where past caution can narrow what you expect.
+          </p>
+          <div id="blind-pills" class="pill-list"></div>
+        </div>
+      </div>
+
+      <!-- Spectrum Bar Chart -->
+      <div class="card">
+        <h3 style="margin-bottom: 4px;">Your 8-Facet Guardedness &amp; Lens Spectrum</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 12px;">
+          Ordered from your strongest <strong>Blind Spots</strong> (highest agreement with the guarded statement) to your <strong>Familiar Ground</strong>.
+        </p>
+        <div id="spectrum-chart" class="spectrum-list"></div>
+      </div>
+
+      <!-- Filter Tabs & Actions -->
+      <div class="action-row" style="margin-top: 8px; margin-bottom: 14px;">
+        <div id="filter-tabs" class="filter-bar" role="tablist" aria-label="Filter love dimensions">
+          <button type="button" class="filter-btn active" data-filter="all">All 8</button>
+          <button type="button" class="filter-btn" data-filter="blind">Blind Spots</button>
+          <button type="button" class="filter-btn" data-filter="familiar">Familiar Ground</button>
+        </div>
+
+        <div class="action-group no-print">
+          <button type="button" id="btn-open-deeper-dive-top" class="btn btn-sage btn-sm">
+            Love Lenses Deep Dive &rarr;
+          </button>
+          <button type="button" id="btn-copy-notes" class="btn btn-secondary btn-sm">
+            Copy All Notes
+          </button>
+          <button type="button" id="btn-print-pdf" class="btn btn-secondary btn-sm">
+            Print / Save PDF
+          </button>
+          <button type="button" id="btn-start-over" class="btn btn-secondary btn-sm">
+            Start Over
+          </button>
+        </div>
+      </div>
+
+      <!-- 8 Deep-Dive Love Cards with WEB Verses & BLB Links -->
+      <div id="love-cards-container"></div>
+
+      <!-- Relationship-Specific Reflection Prompts -->
+      <div class="card" style="margin-top: 24px;">
+        <span class="eyebrow eyebrow-sage">How It Changes Your Relationships</span>
+        <h3>If You Believed You Were Loved This Way—and Could Give Love This Way</h3>
+        <p>
+          God’s love doesn’t just meet you privately; it reshapes how you show up with the people closest to you. Reflect on each role below:
+        </p>
+
+        <div class="rel-grid">
+          <div class="prompt-block">
+            <label for="rel-parent-input" class="prompt-label">As a Parent</label>
+            <textarea
+              id="rel-parent-input"
+              class="journal-input"
+              placeholder="How would your parenting shift if you lived from this love and passed it on to your kids?"
+            ></textarea>
+          </div>
+
+          <div class="prompt-block">
+            <label for="rel-spouse-input" class="prompt-label">As a Spouse / Partner</label>
+            <textarea
+              id="rel-spouse-input"
+              class="journal-input"
+              placeholder="How would your marriage or partnership shift in trust, tenderness, forgiveness, and presence?"
+            ></textarea>
+          </div>
+
+          <div class="prompt-block">
+            <label for="rel-child-input" class="prompt-label">As a Child (to Your Parents / Family)</label>
+            <textarea
+              id="rel-child-input"
+              class="journal-input"
+              placeholder="How would your posture toward your parents or family of origin change if you weren’t carrying old outages?"
+            ></textarea>
+          </div>
+
+          <div class="prompt-block">
+            <label for="rel-friend-input" class="prompt-label">As a Friend</label>
+            <textarea
+              id="rel-friend-input"
+              class="journal-input"
+              placeholder="How would your friendships change in honesty, generosity, empathy, and showing up?"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row no-print" style="margin-top: 24px;">
+        <button type="button" id="btn-back-to-quiz" class="btn btn-secondary">
+          &larr; Adjust My Ratings
+        </button>
+        <div class="action-group">
+          <button type="button" id="btn-copy-notes-bottom" class="btn btn-secondary">
+            Copy All Notes
+          </button>
+          <button type="button" id="btn-open-deeper-dive-bottom" class="btn btn-sage">
+            Love Lenses Deep Dive &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SCREEN 5: LOVE LENSES DEEP DIVE (AGNOSTIC OF QUIZ RESULTS)
+    ====================================================================== -->
+    <section id="section-deeper-dive" class="step-section" aria-labelledby="deeper-dive-heading">
+      <div class="card card-hero">
+        <span class="eyebrow eyebrow-sage">Love Lenses Deep Dive • Hebrew &amp; Greek Word Study</span>
+        <h2 id="deeper-dive-heading">Eight Biblical Words for Love in Context</h2>
+        <p style="margin-bottom: 0;">
+          This guide looks at all eight love words independent of quiz scores—where they appear across the Old and New Testaments, why each one matters, how frequently and in what contexts they show up, and how single English words like “love” or “grace” can narrow what the original language intended.
+        </p>
+      </div>
+
+      <div id="deeper-dive-cards-container"></div>
+
+      <div class="action-row no-print" style="margin-top: 24px;">
+        <button type="button" id="btn-return-from-dive" class="btn btn-secondary">
+          &larr; Back to Reveal
+        </button>
+        <button type="button" id="btn-copy-notes-dive" class="btn btn-primary">
+          Copy All Notes
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       COMPLETE STUDY DATA: 8 LOVES, VERTICAL 1-5 CHOICES, WEB VERSES, BLB LINKS
+       & AGNOSTIC LOVE LENSES DEEP DIVE LEXICON NOTES
+    ========================================================================== */
+    const VERTICAL_SCALE_LABELS = {
+      1: "1 — Not like me at all",
+      2: "2 — Rarely true for me",
+      3: "3 — Sometimes / Mixed",
+      4: "4 — Often true for me",
+      5: "5 — Very true for me"
+    };
+
+    const LOVE_DIMENSIONS = [
+      {
+        id: "hesed",
+        englishLabel: "Committed Love",
+        word: "Hesed (חֶסֶד)",
+        phonetic: "HEH-sed",
+        language: "Hebrew",
+        strongsCode: "H2617",
+        blindedStatement:
+          "When things get messy or someone lets me down, I assume loyalty only holds together if both people keep their side of the bargain.",
+        meaning:
+          "Steadfast covenant loyalty and faithful commitment that holds firm because of the giver’s promise and character, even when human consistency falls short.",
+        godDirectStatement:
+          "I will never walk out on you when things get messy. That’s my love.",
+        webVerses: [
+          {
+            ref: "Lamentations 3:22 (WEB)",
+            text: "It is because of Yahweh’s loving kindnesses that we are not consumed, because his compassion doesn’t fail."
+          },
+          {
+            ref: "Psalm 136:1 (WEB)",
+            text: "Give thanks to Yahweh, for he is good, for his loving kindness endures forever."
+          }
+        ],
+        blbUrl: "https://www.blueletterbible.org/lexicon/h2617/web/wlc/0-1/",
+        blbLabel: "Study Hesed (H2617) on Blue Letter Bible",
+        shiftPrompt:
+          "What would change in my life if I believed God loved me like that today—with unbreakable, faithful loyalty that doesn’t hinge on my perfection?",
+        letterBlindLine:
+          "where loyalty in your story may have felt fragile or conditional, God’s <strong>hesed</strong> holds steady because He is faithful—even when you feel worn down.",
+        letterFamiliarLine:
+          "you already recognize the weight of <strong>hesed</strong>—a steady, faithful bond—and God invites you to rest in a loyalty that never runs out.",
+        lexicon: {
+          testamentPresence:
+            "Old Testament word (~245+ occurrences in the Hebrew Bible), heavily concentrated in Psalms, Prophets, and covenant narratives; echoed conceptually in New Testament covenant faithfulness.",
+          whyMeaningful:
+            "It shows that God’s love is not a mood swing or a fragile contract—it is a settled covenant commitment that keeps you from being consumed when you fail.",
+          occurrenceContext:
+            "Frequently appears in moments of national crisis, exile, repentance, and worship refrains (such as Psalm 136’s repeated chorus), pairing faithfulness with mercy and deliverance.",
+          translationGap:
+            "English phrases like “loving-kindness” or “mercy” can sound soft or optional, whereas hesed carries binding covenant loyalty, active rescue, and enduring devotion."
+        }
+      },
+      {
+        id: "rachamim",
+        englishLabel: "Protective Love",
+        word: "Rachamim (רַחֲמִים)",
+        phonetic: "rah-khah-MEEM",
+        language: "Hebrew",
+        strongsCode: "H7356",
+        blindedStatement:
+          "When I feel weak, overwhelmed, or exposed, my gut reflex is to brace myself or hide rather than expect gentle protection.",
+        meaning:
+          "Deep, tender, protective care that shields what is vulnerable and refuses to forget or abandon someone in distress.",
+        godDirectStatement:
+          "I will never forget you or leave you defenseless in your weakness. That’s my love.",
+        webVerses: [
+          {
+            ref: "Isaiah 49:15 (WEB)",
+            text: "“Can a woman forget her nursing child, that she should not have compassion on the son of her womb? Yes, these may forget, yet I will not forget you!”"
+          }
+        ],
+        blbUrl: "https://www.blueletterbible.org/lexicon/h7356/web/wlc/0-1/",
+        blbLabel: "Study Rachamim (H7356) on Blue Letter Bible",
+        shiftPrompt:
+          "What would change in my life if I believed God loved me like that today—watching over my vulnerability with fierce, tender protection?",
+        letterBlindLine:
+          "where bracing alone became your default armor, <strong>rachamim</strong> reveals a God who guards your vulnerability with fierce, tender care.",
+        letterFamiliarLine:
+          "you have a feel for <strong>rachamim</strong>—protective care for what’s tender—and God wants to widen that shelter over every place you’ve carried alone.",
+        lexicon: {
+          testamentPresence:
+            "Old Testament plural noun (~40+ times in Hebrew), sharing a root with the Hebrew word for womb (rechem); deeply connected to New Testament compassion.",
+          whyMeaningful:
+            "It anchors God’s protection in an intimate, maternal-like bond—reminding you that even if the strongest human bond faltered, God will not forget you.",
+          occurrenceContext:
+            "Appears in prayers for mercy, prophetic comfort to exiles, and passages where God contrasts His steadfast care with human frailty.",
+          translationGap:
+            "Translating it simply as “mercy” or “compassion” can miss the visceral, protective womb-imagery of guarding someone precious who cannot defend themselves."
+        }
+      },
+      {
+        id: "ahavah",
+        englishLabel: "Pursuant Love",
+        word: "Ahavah (אַהֲבָה)",
+        phonetic: "ah-hah-VAH",
+        language: "Hebrew",
+        strongsCode: "H157",
+        blindedStatement:
+          "When someone draws close to me or pursues me, part of me wonders what they want back or how long their interest will last.",
+        meaning:
+          "Wholehearted affection and deliberate pursuit that chooses you and draws you near out of enduring love rather than merit.",
+        godDirectStatement:
+          "I have chosen you and drawn you near with an everlasting love. That’s my love.",
+        webVerses: [
+          {
+            ref: "Jeremiah 31:3 (WEB)",
+            text: "Yahweh appeared of old to me, saying, “Yes, I have loved you with an everlasting love. Therefore I have drawn you with loving kindness.”"
+          },
+          {
+            ref: "Deuteronomy 7:8 (WEB)",
+            text: "...but because Yahweh loves you, and because he desires to keep the oath which he swore to your fathers, Yahweh has brought you out with a mighty hand and redeemed you out of the house of bondage..."
+          }
+        ],
+        blbUrl: "https://www.blueletterbible.org/lexicon/h157/web/wlc/0-1/",
+        blbLabel: "Study Ahavah (H157) on Blue Letter Bible",
+        shiftPrompt:
+          "What would change in my life if I believed God loved me like that today—pursuing me with everlasting affection instead of making me earn closeness?",
+        letterBlindLine:
+          "where being pursued has felt suspicious or short-lived, <strong>ahavah</strong> shows a God who draws you close out of an everlasting love.",
+        letterFamiliarLine:
+          "you already understand <strong>ahavah</strong>—wholehearted pursuit—and God invites you to stop performing to be wanted and receive a love that already chose you.",
+        lexicon: {
+          testamentPresence:
+            "Core Old Testament love word (noun ahavah ~75+ times; verb ahav ~200+ times across the Hebrew Bible), spanning covenant, family, and devotion.",
+          whyMeaningful:
+            "Deuteronomy and Jeremiah make clear that God’s pursuit begins in His own heart and covenant faithfulness—not because we were the biggest, strongest, or most deserving.",
+          occurrenceContext:
+            "Used for God’s election and redemption of Israel, covenant devotion, and heartfelt relational attachment.",
+          translationGap:
+            "In modern English, “love” can sound passive or romanticized, whereas biblical ahavah is active, choosing, and covenant-shaping."
+        }
+      },
+      {
+        id: "chen",
+        englishLabel: "Generous Love",
+        word: "Chen (חֵן)",
+        phonetic: "KHEN",
+        language: "Hebrew",
+        strongsCode: "H2580",
+        blindedStatement:
+          "When I receive an unexpected gift, favor, or kindness, I feel a quiet pressure to pay it back or prove I earned it.",
+        meaning:
+          "Open-handed, unmerited favor and abundant kindness given freely out of the giver’s generosity rather than a score sheet.",
+        godDirectStatement:
+          "I will always provide for you and give you favor you don’t have to pay back. That’s my love.",
+        webVerses: [
+          {
+            ref: "Genesis 6:8 (WEB)",
+            text: "But Noah found favor in Yahweh’s eyes."
+          }
+        ],
+        blbUrl: "https://www.blueletterbible.org/lexicon/h2580/web/wlc/0-1/",
+        blbLabel: "Study Chen (H2580) on Blue Letter Bible",
+        shiftPrompt:
+          "What would change in my life if I believed God loved me like that today—offering generous favor and provision without keeping a ledger against me?",
+        letterBlindLine:
+          "where every kindness has felt like a debt to repay, <strong>chen</strong> invites you to receive open-handed favor from a generous God.",
+        letterFamiliarLine:
+          "you know something of <strong>chen</strong>—generous favor—and God wants you to breathe easy in provision that isn’t weighed on a scale.",
+        lexicon: {
+          testamentPresence:
+            "Old Testament noun (~65+ times in the Hebrew Bible), starting early in Genesis and running through wisdom and historical books.",
+          whyMeaningful:
+            "Finding favor in God’s eyes points to gracious acceptance and provision that turns a broken situation toward life.",
+          occurrenceContext:
+            "Often paired with “finding favor” in the sight of God or others, and woven into blessings, petitions, and deliverance.",
+          translationGap:
+            "English “favor” or “grace” can sometimes sound like a small perk or a polite nod, whereas chen carries rich relational warmth, generosity, and undeserved goodness."
+        }
+      },
+      {
+        id: "agape",
+        englishLabel: "Sacrificial Love",
+        word: "Agape (ἀγάπη)",
+        phonetic: "ah-GAH-pay",
+        language: "Greek",
+        strongsCode: "G26",
+        blindedStatement:
+          "When I am at my worst or most flawed, I struggle to believe someone would willingly pay a high cost just for my good.",
+        meaning:
+          "Self-giving, unconditional love that seeks another’s true good at immense personal cost—even while they are still flawed.",
+        godDirectStatement:
+          "I loved you while you were still flawed and gave myself for your good. That’s my love.",
+        webVerses: [
+          {
+            ref: "Romans 5:8 (WEB)",
+            text: "But God commends his own love toward us, in that while we were yet sinners, Christ died for us."
+          },
+          {
+            ref: "1 John 4:10 (WEB)",
+            text: "In this is love, not that we loved God, but that he loved us, and sent his Son as the atoning sacrifice for our sins."
+          },
+          {
+            ref: "Ephesians 5:2 (WEB)",
+            text: "Walk in love, even as Christ also loved us and gave himself up for us, an offering and a sacrifice to God for a sweet-smelling fragrance."
+          }
+        ],
+        blbUrl: "https://www.blueletterbible.org/lexicon/g26/web/mgnt/0-1/",
+        blbLabel: "Study Agape (G26) on Blue Letter Bible",
+        shiftPrompt:
+          "What would change in my life if I believed God loved me like that today—giving Himself for my good while I’m still imperfect rather than waiting for me to fix myself?",
+        letterBlindLine:
+          "where feeling unlovable at your worst has held you back, <strong>agape</strong> shows a love that stepped in while you were still flawed.",
+        letterFamiliarLine:
+          "you recognize the power of <strong>agape</strong>—costly, self-giving care—and God invites you deeper into a love that started before you ever earned it.",
+        lexicon: {
+          testamentPresence:
+            "Prominent New Testament noun (~115+ times in the Greek New Testament, alongside the verb agapao ~140+ times).",
+          whyMeaningful:
+            "Romans 5:8, 1 John 4:10, and Ephesians 5:2 anchor agape in concrete action: God took the initiative in Christ’s sacrifice before we loved Him or got our act together.",
+          occurrenceContext:
+            "Central to Paul’s letters, John’s Gospel and epistles, and teachings on how believers are called to love one another.",
+          translationGap:
+            "In everyday English, “love” covers everything from pizza to romance, which can flatten agape into a vague feeling instead of decisive, self-giving action for another’s good."
+        }
+      },
+      {
+        id: "splagchnizomai",
+        englishLabel: "Empathetic / Compassionate Love",
+        word: "Splagchnizomai (σπλαγχνίζομαι)",
+        phonetic: "splahnk-NID-zoh-my",
+        language: "Greek",
+        strongsCode: "G4698",
+        blindedStatement:
+          "When I’m hurting deep inside, I often expect people to offer quick fixes or stay distant rather than truly feel my pain with me.",
+        meaning:
+          "Deep, gut-level compassion that feels another’s pain closely and moves toward them to help and restore.",
+        godDirectStatement:
+          "I see your pain from afar and run toward you with deep compassion. That’s my love.",
+        webVerses: [
+          {
+            ref: "Luke 15:20 (WEB)",
+            text: "“He arose and came to his father. But while he was still far off, his father saw him and was moved with compassion, and ran, fell on his neck, and kissed him.”"
+          }
+        ],
+        blbUrl: "https://www.blueletterbible.org/lexicon/g4698/web/mgnt/0-1/",
+        blbLabel: "Study Splagchnizomai (G4698) on Blue Letter Bible",
+        shiftPrompt:
+          "What would change in my life if I believed God loved me like that today—meeting my hurt with deep compassion instead of distance or criticism?",
+        letterBlindLine:
+          "where hurt has felt met with coldness, lectures, or distance, <strong>splagchnizomai</strong> shows a heart that feels your ache and runs toward you.",
+        letterFamiliarLine:
+          "you already value <strong>splagchnizomai</strong>—being moved with genuine compassion—and God invites you to bring your deepest pain straight to Him.",
+        lexicon: {
+          testamentPresence:
+            "New Testament verb (12 occurrences in the Gospels, used almost exclusively of Jesus or figures in His parables).",
+          whyMeaningful:
+            "It reveals that Jesus isn’t an unbothered observer; He is moved deep within by human grief, hunger, crowds without direction, and returning prodigals.",
+          occurrenceContext:
+            "Appears in parables like the Good Samaritan and the Prodigal Son, as well as healing and feeding accounts.",
+          translationGap:
+            "English “had compassion” can sound polite or detached, whereas splagchnizomai comes from splagchna (inward parts/viscera)—a gut-level ache that compels action."
+        }
+      },
+      {
+        id: "phileo",
+        englishLabel: "Adoring Love",
+        word: "Phileo (φιλέω)",
+        phonetic: "fih-LEH-oh",
+        language: "Greek",
+        strongsCode: "G5368",
+        blindedStatement:
+          "“They put up with me when they have to, but I’m not sure they actually enjoy being around me.”",
+        meaning:
+          "Warm, affectionate friendship and genuine delight in another’s presence, company, and closeness.",
+        godDirectStatement:
+          "I don’t just tolerate you—I genuinely love you and delight in being close to you. That’s my love.",
+        webVerses: [
+          {
+            ref: "John 16:27 (WEB)",
+            text: "...for the Father himself loves you, because you have loved me, and have believed that I came from God."
+          }
+        ],
+        blbUrl: "https://www.blueletterbible.org/lexicon/g5368/web/mgnt/0-1/",
+        blbLabel: "Study Phileo (G5368) on Blue Letter Bible",
+        shiftPrompt:
+          "What would change in my life if I believed God loved me like that today—genuinely enjoying closeness with me rather than just putting up with me?",
+        letterBlindLine:
+          "where feeling merely tolerated has shaped how you see yourself, <strong>phileo</strong> reminds you that God actually loves you and welcomes nearness with you.",
+        letterFamiliarLine:
+          "you know how much <strong>phileo</strong>—warm affection and real closeness—matters, and God invites you into genuine nearness with Him.",
+        lexicon: {
+          testamentPresence:
+            "New Testament verb (~25 times in the Greek New Testament, especially prominent in John’s Gospel).",
+          whyMeaningful:
+            "John 16:27 uses phileo for the Father’s warm, affectionate love toward those who trust Jesus—showing that relationship with God isn’t merely formal or transactional.",
+          occurrenceContext:
+            "Used for deep friendship, affectionate care, and relational warmth between Jesus, His disciples, and the Father.",
+          translationGap:
+            "People sometimes contrast phileo and agape as if phileo is “lesser,” but in John 16:27 it highlights real, warm relational affection from the Father Himself."
+        }
+      },
+      {
+        id: "charis",
+        englishLabel: "Gracious Love",
+        word: "Charis (χάρις)",
+        phonetic: "KHAH-ris",
+        language: "Greek",
+        strongsCode: "G5485",
+        blindedStatement:
+          "“When I mess up badly, my first instinct is to hide or fix it myself before facing anyone.”",
+        meaning:
+          "Free, unearned grace and welcoming favor given to those who cannot earn it on their own.",
+        godDirectStatement:
+          "You don’t have to hide or earn your way back—my grace is a free gift to you. That’s my love.",
+        webVerses: [
+          {
+            ref: "Ephesians 2:8 (WEB)",
+            text: "...for by grace you have been saved through faith, and that not of yourselves; it is the gift of God,"
+          },
+          {
+            ref: "Romans 3:24 (WEB)",
+            text: "...being justified freely by his grace through the redemption that is in Christ Jesus,"
+          }
+        ],
+        blbUrl: "https://www.blueletterbible.org/lexicon/g5485/web/mgnt/0-1/",
+        blbLabel: "Study Charis (G5485) on Blue Letter Bible",
+        shiftPrompt:
+          "What would change in my life if I believed God loved me like that today—meeting my failures with unearned grace instead of shame and hiding?",
+        letterBlindLine:
+          "where mistakes have made you want to hide or fix everything alone, <strong>charis</strong> meets you with unearned grace as a gift.",
+        letterFamiliarLine:
+          "you see the beauty of <strong>charis</strong>—free, unearned grace—and God invites you to stand in His grace without hiding or scrambling to earn it.",
+        lexicon: {
+          testamentPresence:
+            "Frequent New Testament noun (~155+ times in the Greek New Testament), especially central in Paul’s letters, Acts, and Peter.",
+          whyMeaningful:
+            "Ephesians 2:8 and Romans 3:24 emphasize that grace is a gift and justification is “freely” by grace—undoing the instinct to earn acceptance through performance.",
+          occurrenceContext:
+            "Appears in greetings, benedictions, teachings on salvation and forgiveness, and everyday Christian generosity.",
+          translationGap:
+            "In church circles, “grace” can become a buzzword or a polite mealtime phrase, losing its shock as completely unearned, gift-like favor toward people who fall short."
+        }
+      }
+    ];
+
+    /* ==========================================================================
+       STATE & CORRECTED SCORING LOGIC
+       Each statement describes a guarded/cautious lens:
+       - Score 4 or 5 => Blind Spot (the guarded lens is active/strong)
+       - Score 1 or 2 => Familiar Ground (the guarded lens is low/not like me)
+       - Score 3 => Mixed / Caution (treated as a mild Blind Spot/caution point)
+    ========================================================================== */
+    const appState = {
+      currentStep: "intro",
+      lensSteady: "",
+      lensConditional: "",
+      lensDefault: "",
+      ratings: {}, // { [id]: number (1..5) }
+      journalNotes: {}, // { [id]: string }
+      relNotes: {
+        parent: "",
+        spouse: "",
+        child: "",
+        friend: ""
+      },
+      activeFilter: "all"
+    };
+
+    function getEffectiveScore(dimId) {
+      return typeof appState.ratings[dimId] === "number" ? appState.ratings[dimId] : 3;
+    }
+
+    // High agreement (3–5) with the guarded statement flags a Blind Spot / guarded pull;
+    // Low agreement (1–2) flags Familiar Ground (less guarded around that facet).
+    function isBlindSpotScore(score) {
+      return score >= 3;
+    }
+
+    function isFamiliarGroundScore(score) {
+      return score <= 2;
+    }
+
+    /* ==========================================================================
+       STEP NAVIGATION
+    ========================================================================== */
+    function showStep(stepId) {
+      const validSteps = ["intro", "lens", "quiz", "results", "deeper-dive"];
+      const target = validSteps.includes(stepId) ? stepId : "intro";
+      appState.currentStep = target;
+
+      validSteps.forEach((id) => {
+        const el = document.getElementById("section-" + id);
+        if (!el) return;
+        if (id === target) {
+          el.classList.add("active");
+          el.style.display = "block";
+        } else {
+          el.classList.remove("active");
+          el.style.display = "none";
+        }
+      });
+
+      const badge = document.getElementById("step-indicator");
+      const progress = document.getElementById("progress-fill");
+
+      if (target === "intro") {
+        if (badge) badge.textContent = "Overview";
+        if (progress) progress.style.width = "15%";
+      } else if (target === "lens") {
+        if (badge) badge.textContent = "Step 1 of 3 • Lens Check";
+        if (progress) progress.style.width = "38%";
+      } else if (target === "quiz") {
+        if (badge) badge.textContent = "Step 2 of 3 • 8 Statements";
+        updateQuizProgress();
+        renderQuizCards();
+      } else if (target === "results") {
+        if (badge) badge.textContent = "Step 3 of 3 • The Reveal";
+        if (progress) progress.style.width = "85%";
+        renderRevealScreen();
+      } else if (target === "deeper-dive") {
+        if (badge) badge.textContent = "Love Lenses Deep Dive";
+        if (progress) progress.style.width = "100%";
+        renderDeeperDiveCards();
+      }
+
+      try {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    /* ==========================================================================
+       QUIZ RENDERING (VERTICAL 1 THROUGH 5 CHOICES)
+    ========================================================================== */
+    function renderQuizCards() {
+      const container = document.getElementById("quiz-questions-container");
+      if (!container) return;
+
+      container.innerHTML = LOVE_DIMENSIONS.map((item, idx) => {
+        const selectedVal = appState.ratings[item.id] || null;
+        const isAnswered = selectedVal !== null;
+
+        const choicesHtml = [1, 2, 3, 4, 5].map((num) => {
+          const isSelected = selectedVal === num;
+          return `
+            <button
+              type="button"
+              class="vertical-choice-btn ${isSelected ? "selected" : ""}"
+              data-dim-id="${item.id}"
+              data-score="${num}"
+              aria-pressed="${isSelected ? "true" : "false"}"
+            >
+              <span class="choice-num-chip">${num}</span>
+              <span>${escapeHtml(VERTICAL_SCALE_LABELS[num].slice(4))}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="question-card ${isAnswered ? "answered" : ""}" id="q-card-${item.id}">
+            <div class="question-num">Statement ${idx + 1} of 8</div>
+            <div class="question-voice">${escapeHtml(item.blindedStatement)}</div>
+            <div class="vertical-choice-list" role="group" aria-label="Choices 1 to 5 for statement ${idx + 1}">
+              ${choicesHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setRating(dimId, score) {
+      appState.ratings[dimId] = Number(score);
+      renderQuizCards();
+      updateQuizProgress();
+    }
+
+    function updateQuizProgress() {
+      const answeredCount = LOVE_DIMENSIONS.filter((d) => typeof appState.ratings[d.id] === "number").length;
+      const counterEl = document.getElementById("quiz-progress-text");
+      if (counterEl) {
+        counterEl.textContent = `${answeredCount} of 8 answered`;
+      }
+
+      const progressEl = document.getElementById("progress-fill");
+      if (progressEl && appState.currentStep === "quiz") {
+        const pct = 42 + Math.round((answeredCount / 8) * 35);
+        progressEl.style.width = `${pct}%`;
+      }
+    }
+
+    function fillSampleAnswers() {
+      appState.ratings = {
+        hesed: 2,
+        rachamim: 4,
+        ahavah: 4,
+        chen: 3,
+        agape: 5,
+        splagchnizomai: 3,
+        phileo: 2,
+        charis: 4
+      };
+      renderQuizCards();
+      updateQuizProgress();
+      showToast("Sample answers filled in.");
+    }
+
+    function clearQuizRatings() {
+      appState.ratings = {};
+      renderQuizCards();
+      updateQuizProgress();
+      showToast("Ratings cleared.");
+    }
+
+    /* ==========================================================================
+       REVEAL SCREEN: PERSONAL LETTER, 8 "THAT'S MY LOVE" STATEMENTS & CARDS
+    ========================================================================== */
+    function renderRevealScreen() {
+      const scored = LOVE_DIMENSIONS.map((d) => ({
+        dim: d,
+        score: getEffectiveScore(d.id)
+      }));
+
+      // Highest guardedness scores (4-5, then 3) appear first as primary Blind Spots;
+      // lowest guardedness scores (1-2) appear as Familiar Ground.
+      const sorted = scored.slice().sort((a, b) => b.score - a.score);
+      const blindSpots = sorted.filter((entry) => isBlindSpotScore(entry.score));
+      const familiarGround = scored
+        .filter((entry) => isFamiliarGroundScore(entry.score))
+        .sort((a, b) => a.score - b.score);
+
+      renderPersonalLetter(blindSpots, familiarGround);
+      renderSummaryPills(blindSpots, familiarGround);
+      renderSpectrumChart(sorted);
+      renderDeepDiveCards(sorted);
+    }
+
+    function renderPersonalLetter(blindSpots, familiarGround) {
+      const container = document.getElementById("personal-letter-content");
+      if (!container) return;
+
+      const topFamiliar = familiarGround.slice(0, 2).map((e) => e.dim);
+      const deepBlind = blindSpots.slice(0, 3).map((e) => e.dim);
+
+      const familiarSentence = topFamiliar.length > 0
+        ? `From your answers, you already have clearer <strong>Familiar Ground</strong> around <strong>${escapeHtml(topFamiliar.map((d) => d.englishLabel).join("</strong> and <strong>"))}</strong>. In your story, ${topFamiliar.map((d) => d.letterFamiliarLine).join(" At the same time, ")}`
+        : `Looking at how you answered today, guarded reflexes showed up across several of these moments—which makes sense when past relationships didn’t consistently show a safer way.`;
+
+      const blindSentence = deepBlind.length > 0
+        ? `Where you rated a guarded reflex higher, you may be carrying <strong>Blind Spots</strong>—especially around <strong>${escapeHtml(deepBlind.map((d) => d.englishLabel).join(", "))}</strong>. When past experiences teach you to brace or stay cautious, ${deepBlind.map((d) => d.letterBlindLine).join(" And ")} God isn’t just someone who tries to love—He is Love, and He wants you to see the whole view without your old lens getting in the way.`
+        : `Even where your guarded reflexes felt low today, human relationships still have limits. God is Love, and He wants you to take off any narrowed lens and see how wide, steady, and personal His love truly is.`;
+
+      const directStatementsHtml = LOVE_DIMENSIONS.map((dim) => {
+        return `<li>${escapeHtml(dim.godDirectStatement)}</li>`;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="letter-greeting">Hey there,</div>
+        <p>
+          You’ve learned how to read love through the people and moments that shaped you. You know what felt safe, what felt risky, and where you learned to protect yourself. ${familiarSentence}
+        </p>
+        <p>
+          ${blindSentence}
+        </p>
+        <div class="god-love-statements">
+          <div class="god-love-statements-title">When the lens comes off, here is what God’s love sounds like:</div>
+          <ul class="god-love-list">
+            ${directStatementsHtml}
+          </ul>
+        </div>
+        <p class="letter-signoff">
+          You don’t have to force yourself to believe all of it at once—just let yourself wonder what’s true beyond your old lens.
+        </p>
+      `;
+    }
+
+    function renderSummaryPills(blindSpots, familiarGround) {
+      const blindEl = document.getElementById("blind-pills");
+      const familiarEl = document.getElementById("familiar-pills");
+
+      if (blindEl) {
+        blindEl.innerHTML = blindSpots.length > 0
+          ? blindSpots.map((e) =>
+              `<span class="pill-item pill-blind">${escapeHtml(e.dim.englishLabel)} (${e.score}/5)</span>`
+            ).join("")
+          : `<span style="font-size: 0.88rem; color: var(--ink-muted);">No scores of 3 or higher—all rated 1 or 2 on the guarded statement.</span>`;
+      }
+
+      if (familiarEl) {
+        familiarEl.innerHTML = familiarGround.length > 0
+          ? familiarGround.map((e) =>
+              `<span class="pill-item pill-familiar">${escapeHtml(e.dim.englishLabel)} (${e.score}/5)</span>`
+            ).join("")
+          : `<span style="font-size: 0.88rem; color: var(--ink-muted);">No scores of 1 or 2 yet—all rated 3 or higher on the guarded statement.</span>`;
+      }
+    }
+
+    function renderSpectrumChart(sorted) {
+      const container = document.getElementById("spectrum-chart");
+      if (!container) return;
+
+      container.innerHTML = sorted.map((entry) => {
+        const { dim, score } = entry;
+        const isBlind = isBlindSpotScore(score);
+        const widthPct = Math.round((score / 5) * 100);
+        const tagLabel = isBlind ? "Blind Spot" : "Familiar Ground";
+        const tagColor = isBlind ? "var(--accent-terracotta-dark)" : "var(--accent-sage-dark)";
+        const fillClass = isBlind ? "fill-blind" : "fill-familiar";
+
+        return `
+          <div class="spectrum-row">
+            <div class="spectrum-meta">
+              <span>
+                <strong>${escapeHtml(dim.englishLabel)}</strong>
+                <span style="color: var(--ink-muted); font-size: 0.84rem;">• ${escapeHtml(dim.word)} (${escapeHtml(dim.phonetic)})</span>
+              </span>
+              <span style="font-weight: 700; color: ${tagColor}; font-size: 0.84rem;">
+                ${score}/5 • ${tagLabel}
+              </span>
+            </div>
+            <div class="spectrum-track">
+              <div class="spectrum-fill ${fillClass}" style="width: ${widthPct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDeepDiveCards(sorted) {
+      const container = document.getElementById("love-cards-container");
+      if (!container) return;
+
+      const filtered = sorted.filter((entry) => {
+        if (appState.activeFilter === "blind") return isBlindSpotScore(entry.score);
+        if (appState.activeFilter === "familiar") return isFamiliarGroundScore(entry.score);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="card">
+            <p style="margin-bottom: 0;">No dimensions match this filter for your current ratings. Select <strong>All 8</strong> to see every facet.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((entry) => {
+        const { dim, score } = entry;
+        const isBlind = isBlindSpotScore(score);
+        const badgeClass = isBlind ? "blind" : "familiar";
+        const badgeText = isBlind ? `Blind Spot • ${score}/5` : `Familiar Ground • ${score}/5`;
+        const noteVal = appState.journalNotes[dim.id] || "";
+
+        const versesHtml = dim.webVerses.map((v) => `
+          <div class="web-verse-item">
+            <div class="web-verse-ref">${escapeHtml(v.ref)}</div>
+            <p class="web-verse-quote">“${escapeHtml(v.text)}”</p>
+          </div>
+        `).join("");
+
+        return `
+          <article class="love-card" id="love-card-${dim.id}">
+            <div class="love-card-header">
+              <div>
+                <h3 style="margin-bottom: 3px;">${escapeHtml(dim.englishLabel)}</h3>
+                <div class="love-word-line">
+                  ${escapeHtml(dim.word)} &nbsp;/&nbsp; <span style="font-weight: 500; color: var(--ink-muted);">pronounced "${escapeHtml(dim.phonetic)}" (${escapeHtml(dim.language)})</span>
+                </div>
+              </div>
+              <span class="score-tag ${badgeClass}">${escapeHtml(badgeText)}</span>
+            </div>
+
+            <p><strong>What it means:</strong> ${escapeHtml(dim.meaning)}</p>
+
+            <div class="web-verse-list">
+              ${versesHtml}
+            </div>
+
+            <div class="ext-links">
+              <a
+                href="${escapeAttribute(dim.blbUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ext-link-btn"
+              >
+                ${escapeHtml(dim.blbLabel)} &nearr;
+              </a>
+            </div>
+
+            <div class="shift-prompt">
+              ${escapeHtml(dim.shiftPrompt)}
+            </div>
+
+            <label for="journal-${dim.id}" class="prompt-label" style="font-size: 0.88rem; color: var(--ink-muted); margin-bottom: 6px;">
+              Your Reflection Note
+            </label>
+            <textarea
+              id="journal-${dim.id}"
+              class="journal-input dim-journal-input"
+              data-dim-id="${dim.id}"
+              placeholder="Write what stands out to you here..."
+            >${escapeHtml(noteVal)}</textarea>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".dim-journal-input").forEach((ta) => {
+        ta.addEventListener("input", (ev) => {
+          const id = ev.target.getAttribute("data-dim-id");
+          if (id) {
+            appState.journalNotes[id] = ev.target.value;
+          }
+        });
+      });
+    }
+
+    /* ==========================================================================
+       LOVE LENSES DEEP DIVE LEXICON RENDERING (AGNOSTIC OF QUIZ RESULTS)
+    ========================================================================== */
+    function renderDeeperDiveCards() {
+      const container = document.getElementById("deeper-dive-cards-container");
+      if (!container) return;
+
+      container.innerHTML = LOVE_DIMENSIONS.map((dim) => {
+        const versesHtml = dim.webVerses.map((v) => `
+          <div class="web-verse-item">
+            <div class="web-verse-ref">${escapeHtml(v.ref)}</div>
+            <p class="web-verse-quote">“${escapeHtml(v.text)}”</p>
+          </div>
+        `).join("");
+
+        return `
+          <article class="lexicon-card">
+            <div class="love-card-header">
+              <div>
+                <h3 style="margin-bottom: 3px;">${escapeHtml(dim.englishLabel)} — ${escapeHtml(dim.word)}</h3>
+                <div class="love-word-line">
+                  Pronounced "${escapeHtml(dim.phonetic)}" • ${escapeHtml(dim.language)} • Strong’s ${escapeHtml(dim.strongsCode)}
+                </div>
+              </div>
+              <a
+                href="${escapeAttribute(dim.blbUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="ext-link-btn"
+              >
+                Open on Blue Letter Bible &nearr;
+              </a>
+            </div>
+
+            <div class="lexicon-meta-grid">
+              <div class="lexicon-box">
+                <div class="lexicon-box-title">Old &amp; New Testament Presence</div>
+                <p>${escapeHtml(dim.lexicon.testamentPresence)}</p>
+              </div>
+              <div class="lexicon-box">
+                <div class="lexicon-box-title">Why This Matters</div>
+                <p>${escapeHtml(dim.lexicon.whyMeaningful)}</p>
+              </div>
+              <div class="lexicon-box">
+                <div class="lexicon-box-title">Occurrences &amp; Context</div>
+                <p>${escapeHtml(dim.lexicon.occurrenceContext)}</p>
+              </div>
+              <div class="lexicon-box">
+                <div class="lexicon-box-title">Where English Can Narrow the Intent</div>
+                <p>${escapeHtml(dim.lexicon.translationGap)}</p>
+              </div>
+            </div>
+
+            <div class="web-verse-list" style="margin-bottom: 0;">
+              ${versesHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ==========================================================================
+       COPY ALL NOTES, PRINT / PDF & RESET
+    ========================================================================== */
+    function buildAllNotesText() {
+      const lines = [];
+      lines.push("HOW WE KNOW LOVE — PERSONAL STUDY & REFLECTION NOTES");
+      lines.push("=======================================================");
+      lines.push("");
+      lines.push("THE LENS CHECK");
+      lines.push("1. Natural & steady love in shaping relationships:");
+      lines.push(appState.lensSteady.trim() || "(No note entered)");
+      lines.push("");
+      lines.push("2. Conditional, guarded, or hard-to-receive love:");
+      lines.push(appState.lensConditional.trim() || "(No note entered)");
+      lines.push("");
+      lines.push("3. Default expectation / bracing in close relationships:");
+      lines.push(appState.lensDefault.trim() || "(No note entered)");
+      lines.push("");
+      lines.push("EIGHT DIMENSIONS OF LOVE");
+      lines.push("------------------------");
+
+      LOVE_DIMENSIONS.forEach((dim, i) => {
+        const sc = getEffectiveScore(dim.id);
+        const tag = isBlindSpotScore(sc) ? "Blind Spot" : "Familiar Ground";
+        const note = (appState.journalNotes[dim.id] || "").trim();
+        lines.push(`${i + 1}. ${dim.englishLabel} (${dim.word}, ${dim.phonetic}) | Rating: ${sc}/5 [${tag}]`);
+        lines.push(`   Statement: ${dim.godDirectStatement}`);
+        lines.push(`   Note: ${note || "(No note entered)"}`);
+        lines.push("");
+      });
+
+      lines.push("HOW IT CHANGES YOUR RELATIONSHIPS");
+      lines.push("---------------------------------");
+      lines.push("As a Parent: " + (appState.relNotes.parent.trim() || "(No note entered)"));
+      lines.push("As a Spouse / Partner: " + (appState.relNotes.spouse.trim() || "(No note entered)"));
+      lines.push("As a Child: " + (appState.relNotes.child.trim() || "(No note entered)"));
+      lines.push("As a Friend: " + (appState.relNotes.friend.trim() || "(No note entered)"));
+
+      return lines.join("\n");
+    }
+
+    function copyAllNotes() {
+      const text = buildAllNotesText();
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+
+      if (ok) {
+        showToast("All notes copied to clipboard.");
+      } else {
+        showToast("Could not copy automatically—try Print / Save PDF.");
+      }
+    }
+
+    function triggerPrintPdf() {
+      if (appState.currentStep !== "results" && appState.currentStep !== "deeper-dive") {
+        showStep("results");
+      }
+      setTimeout(() => {
+        try {
+          window.print();
+        } catch (err) {
+          showToast("Use your browser menu to Print or Save as PDF.");
+        }
+      }, 120);
+    }
+
+    function resetStudy() {
+      appState.lensSteady = "";
+      appState.lensConditional = "";
+      appState.lensDefault = "";
+      appState.ratings = {};
+      appState.journalNotes = {};
+      appState.relNotes = { parent: "", spouse: "", child: "", friend: "" };
+      appState.activeFilter = "all";
+
+      ["lens-steady-input", "lens-conditional-input", "lens-default-input",
+       "rel-parent-input", "rel-spouse-input", "rel-child-input", "rel-friend-input"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-filter") === "all");
+      });
+
+      updateQuizProgress();
+      showStep("intro");
+      showToast("Study reset.");
+    }
+
+    /* ==========================================================================
+       HELPERS & EVENT BINDINGS
+    ========================================================================== */
+    function showToast(msg) {
+      const toast = document.getElementById("toast-banner");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttribute(url) {
+      const clean = String(url || "").trim();
+      if (/^https?:\/\//i.test(clean)) {
+        return escapeHtml(clean);
+      }
+      return "#";
+    }
+
+    function bindEvents() {
+      const mapClick = (id, handler) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", handler);
+      };
+
+      mapClick("brand-home-btn", () => showStep("intro"));
+      mapClick("btn-begin-lens", () => showStep("lens"));
+      mapClick("btn-back-to-intro", () => showStep("intro"));
+      mapClick("btn-to-quiz", () => showStep("quiz"));
+      mapClick("btn-back-to-lens", () => showStep("lens"));
+      mapClick("btn-see-reveal", () => showStep("results"));
+      mapClick("btn-back-to-quiz", () => showStep("quiz"));
+      mapClick("btn-nav-deeper-dive", () => showStep("deeper-dive"));
+      mapClick("btn-open-deeper-dive-top", () => showStep("deeper-dive"));
+      mapClick("btn-open-deeper-dive-bottom", () => showStep("deeper-dive"));
+      mapClick("btn-return-from-dive", () => showStep("results"));
+
+      mapClick("btn-fill-sample", fillSampleAnswers);
+      mapClick("btn-clear-quiz", clearQuizRatings);
+      mapClick("btn-copy-notes", copyAllNotes);
+      mapClick("btn-copy-notes-bottom", copyAllNotes);
+      mapClick("btn-copy-notes-dive", copyAllNotes);
+      mapClick("btn-print-pdf", triggerPrintPdf);
+      mapClick("btn-start-over", resetStudy);
+
+      const bindInput = (id, setter) => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("input", (e) => setter(e.target.value));
+      };
+
+      bindInput("lens-steady-input", (v) => { appState.lensSteady = v; });
+      bindInput("lens-conditional-input", (v) => { appState.lensConditional = v; });
+      bindInput("lens-default-input", (v) => { appState.lensDefault = v; });
+      bindInput("rel-parent-input", (v) => { appState.relNotes.parent = v; });
+      bindInput("rel-spouse-input", (v) => { appState.relNotes.spouse = v; });
+      bindInput("rel-child-input", (v) => { appState.relNotes.child = v; });
+      bindInput("rel-friend-input", (v) => { appState.relNotes.friend = v; });
+
+      const quizContainer = document.getElementById("quiz-questions-container");
+      if (quizContainer) {
+        quizContainer.addEventListener("click", (e) => {
+          const btn = e.target.closest(".vertical-choice-btn");
+          if (!btn) return;
+          const dimId = btn.getAttribute("data-dim-id");
+          const score = btn.getAttribute("data-score");
+          if (dimId && score) {
+            setRating(dimId, score);
+          }
+        });
+      }
+
+      const filterBar = document.getElementById("filter-tabs");
+      if (filterBar) {
+        filterBar.addEventListener("click", (e) => {
+          const btn = e.target.closest(".filter-btn");
+          if (!btn) return;
+          const filterVal = btn.getAttribute("data-filter") || "all";
+          appState.activeFilter = filterVal;
+
+          filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-filter") === filterVal);
+          });
+
+          const scored = LOVE_DIMENSIONS.map((d) => ({
+            dim: d,
+            score: getEffectiveScore(d.id)
+          })).sort((a, b) => b.score - a.score);
+
+          renderDeepDiveCards(scored);
+        });
+      }
+    }
+
+    function initApp() {
+      renderQuizCards();
+      updateQuizProgress();
+      bindEvents();
+      showStep("intro");
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
+
